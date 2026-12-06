@@ -68,12 +68,12 @@ grid on;
 plot(d, PL_umi(d), 'r', 'LineWidth', 1.5);
 plot(d, PL_cost(d), 'b', 'LineWidth', 1.5);
 plot(d, PL_wi(d), 'g', 'LineWidth', 1.5);
-xlabel('Расстояние d, км');
-ylabel('Потери сигнала, дБ');
+xlabel('расстояние d, км');
+ylabel('потери сигнала, дБ');
 yline(MAPL_UL, 'b', 'LineWidth', 1.5);
 yline(MAPL_DL, 'g--', 'LineWidth', 1.5);
 legend('UMiNLOS', 'COST231-Hata', 'Walfish-Ikegami', sprintf('MAPL\\_UL=%.1f дБ', MAPL_UL), sprintf('MAPL\\_DL=%.1f дБ', MAPL_DL), 'Location', 'southeast');
-title('Потери сигнала для f = 1.8 ГГц');
+title('потери сигнала для f 1.8 ГГц');
 
 %4
 d = 0.001:0.001:50;
@@ -82,8 +82,8 @@ R_DL = d(find(PL_cost(d) >= MAPL_DL, 1));
 R_macro = min(R_UL, R_DL);
 S_site = 1.95*R_macro^2;
 N_macro = ceil(S_macro/S_site);
-fprintf('\nМакросоты: R_UL = %.3f км, R_DL = %.3f км, R = %.3f км\n', R_UL, R_DL, R_macro);
-fprintf('Площадь одной БС = %.3f км**2, нужно БС: %d\n', S_site, N_macro);
+fprintf('\nмакросоты: R_UL = %.3f км, R_DL = %.3f км, R = %.3f км\n', R_UL, R_DL, R_macro);
+fprintf('площадь одной БС = %.3f км**2, нужно БС: %d\n', S_site, N_macro);
 
 d = 0.001:0.001:5;
 r_UL = d(find(PL_umi(d) >= MAPL_UL, 1));
@@ -91,8 +91,8 @@ r_DL = d(find(PL_umi(d) >= MAPL_DL, 1));
 R_micro = min(r_UL, r_DL);
 S_site_m = 1.95*R_micro^2;
 N_micro = ceil(S_micro/S_site_m);
-fprintf('\nМикросоты: R_UL = %.0f м, R_DL = %.0f м, R = %.0f м\n', r_UL*1000, r_DL*1000, R_micro*1000);
-fprintf('Площадь одной БС = %.3f км**2, нужно БС: %d\n', S_site_m, N_micro);
+fprintf('\nмикросоты: R_UL = %.0f м, R_DL = %.0f м, R = %.0f м\n', r_UL*1000, r_DL*1000, R_micro*1000);
+fprintf('площадь одной БС = %.3f км**2, нужно БС: %d\n', S_site_m, N_micro);
 
 %Walfish-Ikegami
 function PL = wi_nlos(d, f, w, b, dh, hms, L11, ka, kd, kf, Lori)
